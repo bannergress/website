@@ -22,7 +22,7 @@ export const saveComment = (
   }: CommentDraft
 ) =>
   api.put<BannerComment>(commentPath(bannerId, uuid), {
-    comment,
+    comment: comment.trim() ? comment : undefined,
     ratingRoundTheClock,
     ratingOverall,
     ratingAccessibility,

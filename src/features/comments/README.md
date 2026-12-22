@@ -11,9 +11,11 @@ comments API and configure the Keycloak roles before deploying the frontend.
 - `PUT /bnrs/{bannerId}/comments/{uuid}` requires the `create-comment`
   realm role. The client generates the UUID for a new comment and reuses it on
   retry. The backend returns the saved comment.
-- The PUT body contains `comment` and optional `ratingRoundTheClock`
+- The PUT body contains `comment` (Markdown, plus
+  `||text||` for spoilers) and optional `ratingRoundTheClock`
   (`restricted` or `unrestricted`), `ratingOverall`, `ratingAccessibility`
-  and `ratingPassphrases` (integers from 1 to 5). The response adds the
+  and `ratingPassphrases` (integers from 1 to 5). `comment` may be omitted if
+  there is at least one rating. The response adds the
   read-only fields `uuid`, optional `author` (`name`, optional `faction`) and
   `created`.
 - `DELETE /bnrs/{bannerId}/comments/{uuid}` requires `manage-comments`

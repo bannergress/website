@@ -115,6 +115,17 @@ describe('banner comments', () => {
     expect(state.draft).toEqual({ comment: '' })
   })
 
+  it('accepts a rating without text but no empty comment', async () => {
+    await render()
+    act(() => state.setDraft({ comment: ' ' }))
+    await act(() => state.submit())
+    expect(saveComment).not.toHaveBeenCalled()
+    act(() => state.setDraft({ comment: '', ratingOverall: 4 }))
+    await act(() => state.submit())
+    expect(saveComment).toHaveBeenCalledTimes(1)
+    expect(state.notice).toBe('published')
+  })
+
   it('sends only one request when a save is already in progress', async () => {
     await render()
     act(() => state.setDraft(draft))

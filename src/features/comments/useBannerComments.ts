@@ -27,6 +27,10 @@ export function useBannerComments(
   const hasDraft = Object.values(draft).some(
     (value) => value !== '' && value !== undefined
   )
+  // The text is optional if there is at least one rating
+  const hasContent = Object.values(draft).some(
+    (value) => value !== undefined && String(value).trim() !== ''
+  )
 
   useEffect(() => {
     if (!authenticated) return
@@ -74,7 +78,7 @@ export function useBannerComments(
       locked.current ||
       loading ||
       loadError ||
-      !draft.comment.trim()
+      !hasContent
     ) {
       return false
     }
@@ -112,7 +116,7 @@ export function useBannerComments(
       return
     }
     const {
-      comment,
+      comment = '',
       ratingRoundTheClock,
       ratingOverall,
       ratingAccessibility,
@@ -154,6 +158,7 @@ export function useBannerComments(
     postingDenied,
     draft,
     hasDraft,
+    hasContent,
     setDraft,
     editingId,
     editableIds,

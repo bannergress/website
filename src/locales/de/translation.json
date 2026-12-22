@@ -10,7 +10,7 @@
     "signIn": "Anmelden",
     "disabled": "Dein Konto darf keine Kommentare veröffentlichen.",
     "postmoderation": "Kommentare erscheinen sofort und können durch die Moderation entfernt werden.",
-    "write": "Dein Kommentar",
+    "write": "Dein Kommentar (optional)",
     "submit": "Kommentar veröffentlichen",
     "save": "Änderungen speichern",
     "edit": "Kommentar bearbeiten",
@@ -23,18 +23,28 @@
     "forbidden": "Diese Aktion ist nicht erlaubt.",
     "actionError": "Die Anfrage ist fehlgeschlagen. Bitte versuche es erneut.",
     "ratingRoundTheClock": "Zugang rund um die Uhr",
-    "unrestricted": "Uneingeschränkter Zugang",
-    "restricted": "Eingeschränkter Zugang",
+    "unrestricted": "Ja",
+    "restricted": "Nein",
     "ratingOverall": "Gesamtbewertung",
     "ratingAccessibility": "Zugänglichkeit",
     "ratingPassphrases": "Passphrasen",
-    "noRating": "Keine Bewertung",
     "stars": "{{value}} / 5",
     "notice": {
       "published": "Dein Kommentar wurde veröffentlicht.",
       "updated": "Deine Änderungen wurden gespeichert.",
       "deleted": "Der Kommentar wurde entfernt."
     }
+  },
+  "markdown": {
+    "title": "Textformatierung",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "strikethrough": "Durchgestrichen",
+    "spoiler": "Spoiler",
+    "bulletList": "Aufzählung",
+    "numberedList": "Nummerierte Liste",
+    "link": "Link",
+    "showSpoiler": "Spoiler anzeigen"
   },
   "account": {
     "title": "Account",

@@ -1,5 +1,13 @@
 import { useEffect, useRef } from 'react'
-import { Alert, Button, Input, Popconfirm, Select, Space, Spin } from 'antd'
+import {
+  Alert,
+  Button,
+  ConfigProvider,
+  Popconfirm,
+  Rate,
+  Spin,
+  theme,
+} from 'antd'
 import type { TextAreaRef } from 'antd/es/input/TextArea'
 import { useTranslation } from 'react-i18next'
 import { Agent } from '../agent/Agent'
@@ -7,29 +15,94 @@ import LoginButton from '../login/login-button'
 import { handlePromise } from '../../features/utils/async'
 import {
   commentRatingFields,
-  type CommentRating,
   type RoundTheClockRating,
 } from '../../features/comments/types'
 import type { BannerCommentsState } from '../../features/comments/useBannerComments'
+import { MarkdownEditor, MarkdownText } from '../markdown'
 import './BannerComments.scss'
 
-const stars: CommentRating[] = [1, 2, 3, 4, 5]
+const roundTheClockRatings: RoundTheClockRating[] = [
+  'unrestricted',
+  'restricted',
+]
 
-export function BannerComments({
-  state,
-  authenticated,
-  canPost,
-  canModerate,
-  active,
-  targetId,
-}: {
+// The app theme is compact (12px). Use the text size of the other banner views,
+// including the popups that antd renders outside of this component.
+const commentsTheme = {
+  algorithm: theme.darkAlgorithm,
+  token: { fontSize: 16, controlHeight: 40 },
+  components: {
+    Rate: {
+      starBg: 'var(--color-gray)',
+      starColor: 'var(--color-todo)',
+      starSize: 26,
+    },
+  },
+}
+
+export function BannerComments(props: BannerCommentsProps) {
+  return (
+    <ConfigProvider theme={commentsTheme}>
+      <BannerCommentsContent {...props} />
+    </ConfigProvider>
+  )
+}
+
+interface BannerCommentsProps {
   state: BannerCommentsState
   authenticated: boolean
   canPost: boolean
   canModerate: boolean
   active: boolean
   targetId?: string
+}
+
+function RoundTheClockSwitch({
+  value,
+  disabled,
+  onChange,
+}: {
+  value: RoundTheClockRating | undefined
+  disabled: boolean
+  onChange: (value: RoundTheClockRating | undefined) => void
 }) {
+  const { t } = useTranslation()
+
+  return (
+    <div>
+      <span id="comment-ratingRoundTheClock" className="banner-comment-label">
+        {t('comments.ratingRoundTheClock')}
+      </span>
+      <div
+        className="banner-comment-switch"
+        role="group"
+        aria-labelledby="comment-ratingRoundTheClock"
+      >
+        {roundTheClockRatings.map((rating) => (
+          <button
+            key={rating}
+            type="button"
+            className={`order-button${value === rating ? ' selected' : ''}`}
+            aria-pressed={value === rating}
+            disabled={disabled}
+            onClick={() => onChange(value === rating ? undefined : rating)}
+          >
+            <div className="order-button-inner">{t(`comments.${rating}`)}</div>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function BannerCommentsContent({
+  state,
+  authenticated,
+  canPost,
+  canModerate,
+  active,
+  targetId,
+}: BannerCommentsProps) {
   const { t, i18n } = useTranslation()
   const textarea = useRef<TextAreaRef>(null)
   const feedback = useRef<HTMLDivElement>(null)
@@ -86,7 +159,11 @@ export function BannerComments({
               type="error"
               title={t('comments.loadError')}
               action={
-                <Button disabled={busy || loading} onClick={state.refresh}>
+                <Button
+                  className="button-default"
+                  disabled={busy || loading}
+                  onClick={state.refresh}
+                >
                   {t('comments.retry')}
                 </Button>
               }
@@ -109,84 +186,64 @@ export function BannerComments({
               <label htmlFor="comment-draft">
                 {t(editingId ? 'comments.edit' : 'comments.write')}
               </label>
-              <Input.TextArea
+              <MarkdownEditor
                 id="comment-draft"
                 ref={textarea}
                 value={draft.comment}
-                onChange={(event) =>
-                  state.setDraft({ ...draft, comment: event.target.value })
-                }
                 disabled={busy}
-                autoSize={{ minRows: 4, maxRows: 10 }}
+                onChange={(comment) => state.setDraft({ ...draft, comment })}
               />
               <div className="banner-comment-ratings">
-                <div>
-                  <label htmlFor="comment-ratingRoundTheClock">
-                    {t('comments.ratingRoundTheClock')}
-                  </label>
-                  <Select<RoundTheClockRating | null>
-                    id="comment-ratingRoundTheClock"
-                    value={draft.ratingRoundTheClock ?? null}
-                    placeholder={t('comments.noRating')}
-                    allowClear
-                    disabled={busy}
-                    options={[
-                      {
-                        value: 'unrestricted',
-                        label: t('comments.unrestricted'),
-                      },
-                      { value: 'restricted', label: t('comments.restricted') },
-                    ]}
-                    onChange={(ratingRoundTheClock) =>
-                      state.setDraft({
-                        ...draft,
-                        ratingRoundTheClock: ratingRoundTheClock ?? undefined,
-                      })
-                    }
-                  />
-                </div>
+                <RoundTheClockSwitch
+                  value={draft.ratingRoundTheClock}
+                  disabled={busy}
+                  onChange={(ratingRoundTheClock) =>
+                    state.setDraft({ ...draft, ratingRoundTheClock })
+                  }
+                />
                 {commentRatingFields.map((field) => (
                   <div key={field}>
-                    <label htmlFor={`comment-${field}`}>
-                      {t(`comments.${field}`)}
-                    </label>
-                    <Select<CommentRating | null>
+                    <span
                       id={`comment-${field}`}
-                      value={draft[field] ?? null}
-                      placeholder={t('comments.noRating')}
-                      allowClear
+                      className="banner-comment-label"
+                    >
+                      {t(`comments.${field}`)}
+                    </span>
+                    <Rate
+                      aria-labelledby={`comment-${field}`}
+                      value={draft[field] ?? 0}
                       disabled={busy}
-                      options={stars.map((value) => ({
-                        value,
-                        label: t('comments.stars', { value }),
-                      }))}
                       onChange={(value) =>
                         state.setDraft({
                           ...draft,
-                          [field]: value ?? undefined,
+                          [field]: value === 0 ? undefined : value,
                         })
                       }
                     />
                   </div>
                 ))}
               </div>
-              <Space wrap>
+              <div className="banner-comment-actions">
                 <Button
-                  type="primary"
+                  className="positive-action-button"
                   htmlType="submit"
                   loading={busy}
                   disabled={
-                    !canWrite || !draft.comment.trim() || loading || loadError
+                    !canWrite || !state.hasContent || loading || loadError
                   }
                 >
                   {t(editingId ? 'comments.save' : 'comments.submit')}
                 </Button>
                 {editingId && (
-                  <Button disabled={busy} onClick={state.resetDraft}>
+                  <Button
+                    className="button-default"
+                    disabled={busy}
+                    onClick={state.resetDraft}
+                  >
                     {t('comments.cancel')}
                   </Button>
                 )}
-              </Space>
+              </div>
             </form>
           )}
           {targetId && !targetFound && !loading && !loadError && (
@@ -223,20 +280,30 @@ export function BannerComments({
                     </time>
                   </a>
                 </div>
-                <p className="banner-comment-text">{item.comment}</p>
+                {item.comment && <MarkdownText>{item.comment}</MarkdownText>}
                 {item.ratingRoundTheClock && (
-                  <p>{t(`comments.${item.ratingRoundTheClock}`)}</p>
+                  <p className="banner-comment-rating">
+                    <span>{t('comments.ratingRoundTheClock')}</span>
+                    <span>{t(`comments.${item.ratingRoundTheClock}`)}</span>
+                  </p>
                 )}
                 {commentRatingFields.map((field) => {
                   const value = item[field]
                   return value === undefined ? null : (
-                    <p key={field}>
-                      {t(`comments.${field}`)} {t('comments.stars', { value })}
-                    </p>
+                    <div key={field} className="banner-comment-rating">
+                      <span>{t(`comments.${field}`)}</span>
+                      <span
+                        role="img"
+                        aria-label={t('comments.stars', { value })}
+                      >
+                        <Rate disabled value={value} />
+                      </span>
+                    </div>
                   )
                 })}
                 {canWrite && state.editableIds.includes(item.uuid) && (
                   <Button
+                    className="button-default"
                     disabled={busy || loading || state.hasDraft}
                     onClick={() => state.edit(item)}
                   >
@@ -256,7 +323,10 @@ export function BannerComments({
                       )
                     }
                   >
-                    <Button danger disabled={busy || loading}>
+                    <Button
+                      className="negative-action-button"
+                      disabled={busy || loading}
+                    >
                       {t('comments.delete')}
                     </Button>
                   </Popconfirm>

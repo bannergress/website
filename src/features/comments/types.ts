@@ -11,8 +11,9 @@ export interface CommentDraft {
   ratingPassphrases?: CommentRating
 }
 
-export interface BannerComment extends CommentDraft {
+export interface BannerComment extends Omit<CommentDraft, 'comment'> {
   uuid: string
+  comment?: string
   author?: Partial<Pick<NamedAgent, 'faction'>> & Pick<NamedAgent, 'name'>
   created: string
 }

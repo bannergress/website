@@ -10,7 +10,7 @@
     "signIn": "Sign in",
     "disabled": "Your account cannot post comments.",
     "postmoderation": "Comments appear immediately and may be removed by a moderator.",
-    "write": "Your comment",
+    "write": "Your comment (optional)",
     "submit": "Post comment",
     "save": "Save changes",
     "edit": "Edit comment",
@@ -23,18 +23,28 @@
     "forbidden": "This action is not permitted.",
     "actionError": "The request failed. Please try again.",
     "ratingRoundTheClock": "24/7 access",
-    "unrestricted": "Unrestricted access",
-    "restricted": "Restricted access",
+    "unrestricted": "Yes",
+    "restricted": "No",
     "ratingOverall": "Overall rating",
     "ratingAccessibility": "Accessibility",
     "ratingPassphrases": "Passphrases",
-    "noRating": "No rating",
     "stars": "{{value}} / 5",
     "notice": {
       "published": "Your comment has been published.",
       "updated": "Your changes have been saved.",
       "deleted": "The comment has been removed."
     }
+  },
+  "markdown": {
+    "title": "Text formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "strikethrough": "Strikethrough",
+    "spoiler": "Spoiler",
+    "bulletList": "Bulleted list",
+    "numberedList": "Numbered list",
+    "link": "Link",
+    "showSpoiler": "Show spoiler"
   },
   "account": {
     "title": "Account",
