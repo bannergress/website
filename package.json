@@ -104,5 +104,10 @@
   },
   "engines": {
     "node": "^24.15.0 || ^26.0.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "@swc/core": false,
+    "fsevents": false
   }
 }
