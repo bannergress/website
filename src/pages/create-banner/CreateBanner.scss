@@ -219,8 +219,9 @@
 
   .ant-radio-group {
     color: var(--color-white);
-    column-gap: 5px;
     display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
 
     label {
       background-color: var(--color-white);
@@ -236,7 +237,7 @@
         background-color: var(--color-light-black);
         border-radius: 4px;
         flex: 1;
-        padding: 0 10px;
+        padding: 0 5px;
       }
 
       &.ant-radio-button-wrapper-checked {

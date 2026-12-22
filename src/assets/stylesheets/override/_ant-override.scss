@@ -11,8 +11,15 @@ body,
 .ant-menu,
 .ant-input,
 .ant-card,
-.ant-card-head-title {
+.ant-card-head-title,
+.ant-popover,
+.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item,
+.ant-radio-button-wrapper {
   font-size: 16px;
+}
+
+.ant-tooltip {
+  font-size: 14px;
 }
 
 .ant-card {
