@@ -38,8 +38,10 @@
     }
   }
 
+  // Equal widths side by side, below each other if there is not enough space
   label {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: max-content;
   }
 
   .date-picker-hidden {
