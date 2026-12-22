@@ -1,0 +1,74 @@
+.markdown-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  p {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding-inline-start: 24px;
+  }
+}
+
+.markdown-spoiler {
+  background:
+    radial-gradient(circle, var(--color-white) 0.6px, transparent 1px) 0 0 / 5px 5px,
+    radial-gradient(circle, var(--color-white) 0.6px, transparent 1px) 2px 3px / 7px 7px,
+    var(--color-gray);
+  border-radius: 4px;
+  box-decoration-break: clone;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-active-green);
+    outline-offset: 2px;
+  }
+
+  // Also keeps hidden links and text away from keyboards and screen readers
+  > span {
+    visibility: hidden;
+  }
+}
+
+// The toolbar is the header of the text field, both share one frame
+.markdown-editor {
+  background-color: var(--color-input-background);
+  border-radius: 4px;
+
+  .markdown-toolbar {
+    background-color: var(--color-input-focus-background);
+    border-radius: 4px 4px 0 0;
+    display: flex;
+  }
+
+  button {
+    color: var(--color-white);
+    flex: 0 1 40px;
+    min-width: 0;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-active-green);
+      outline-offset: -2px;
+    }
+  }
+
+  textarea {
+    color: var(--color-black);
+    font-size: 16px;
+    padding: 8px 10px;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &:has(textarea:focus-visible) {
+    outline: 2px solid var(--color-active-green);
+    outline-offset: 2px;
+  }
+}
