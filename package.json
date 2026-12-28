@@ -61,7 +61,7 @@
     "@types/leaflet-loading": "^0.1.4",
     "@types/leaflet.markercluster": "^1.5.4",
     "@types/node": "^24.13.3",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/react-transition-group": "^4.4.1",
     "@types/underscore": "^1.11.1",
